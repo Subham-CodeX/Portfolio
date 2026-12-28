@@ -17,7 +17,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 
-import Button from "../common/Button";
+// import Button from "../common/Button";
 import SocialLinks from "../common/SocialLinks";
 import { profile } from "../../data/profile";
 import { resumeInfo } from "../../data/resume";

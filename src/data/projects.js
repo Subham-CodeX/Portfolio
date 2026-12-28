@@ -1,144 +1,294 @@
 export const projects = [
   {
     id: "taskflow",
+    slug: "taskflow",
+
     title: "TaskFlow",
 
-    category: "Mobile Application",
+    category: "Mobile App",
+    categoryId: "mobile",
+
+    tagline: "Productivity meets real-time communication.",
 
     description:
-      "An offline-capable productivity application combining task management, notes, reusable templates and real-time messaging.",
+      "An offline-first Android productivity application combining task management, notes, templates and real-time messaging.",
 
     technologies: [
-      "React",
-      "Capacitor",
-      "SQLite",
+      "React.js",
       "Node.js",
+      "Express.js",
+      "MongoDB",
+      "SQLite",
+      "Capacitor",
       "Socket.IO",
+      "Firebase",
+      "WorkManager",
     ],
 
-    image: "/images/projects/taskflow.webp",
+    image: "/images/projects/taskflow/cover.webp",
 
     accent: "#A78BFA",
-
     initials: "TF",
 
     featured: true,
 
-    liveUrl: "https://taskflow-xi-five-57.vercel.app/login",
-    githubUrl: "https://github.com/Subham-CodeX/TaskFlow",
+    status: "In Development",
+
+    platform: "Android & Web",
+
+    liveUrl: "https://todo-app-xi-five-57.vercel.app",
+
+    githubUrl: "",
+
+    downloadUrl: "https://todo-app-xi-five-57.vercel.app",
   },
 
   {
     id: "rebuzzar",
+    slug: "rebuzzar",
+
     title: "RebuZZar",
 
-    category: "Full-Stack Web Application",
+    category: "Web Development",
+    categoryId: "web",
+
+    tagline: "Connecting students through a campus marketplace.",
 
     description:
-      "A university-focused digital marketplace that enables students to discover, list and book products within their campus community.",
+      "A university-focused marketplace that enables students to discover, list and book products within their campus community.",
 
     technologies: [
-      "React",
+      "React.js",
+      "Tailwind CSS",
       "Node.js",
-      "Express",
+      "Express.js",
       "MongoDB",
+      "JWT",
+      "Google OAuth",
+      "Brevo",
     ],
 
-    image: "/images/projects/rebuzzar.webp",
+    image: "/images/projects/rebuzzar/cover.webp",
 
     accent: "#34D399",
-
-    initials: "RZ",
+    initials: "RB",
 
     featured: true,
 
+    status: "Developed",
+
+    platform: "Web Application",
+
     liveUrl: "https://rebuzzar-frontend.onrender.com",
-    githubUrl: "https://github.com/Subham-CodeX/RebuZZaR-Front",
+
+    githubUrl: "",
+
+    downloadUrl: "",
   },
 
   {
     id: "xerxes",
+    slug: "xerxes",
+
     title: "XERXES",
 
     category: "Blockchain & Web3",
+    categoryId: "blockchain",
+
+    tagline: "Building trust through decentralized escrow.",
 
     description:
-      "A blockchain-powered freelancer escrow and milestone payment platform built around secure and transparent transactions.",
+      "A blockchain-powered freelancer escrow and milestone payment platform being developed using the Stellar ecosystem.",
 
     technologies: [
-      "React",
+      "React.js",
       "TypeScript",
+      "Node.js",
+      "MongoDB",
       "Stellar",
       "Soroban",
       "Rust",
     ],
 
-    image: "/images/projects/xerxes.webp",
+    image: "/images/projects/xerxes/cover.webp",
 
-    accent: "#F5C542",
-
-    initials: "X",
+    accent: "#60A5FA",
+    initials: "XE",
 
     featured: true,
 
+    status: "In Development",
+
+    platform: "Web3 Application",
+
     liveUrl: "",
+
     githubUrl: "",
+
+    downloadUrl: "",
   },
 
   {
-    id: "Saarthi",
-    title: "Saarthi",
+    id: "karmatrack",
+    slug: "karmatrack",
+
+    title: "KarmaTrack",
 
     category: "Artificial Intelligence",
+    categoryId: "ai",
+
+    tagline: "Ancient wisdom meets modern intelligence.",
 
     description:
-      "An AI-powered conversational mentor inspired by the Bhagavad Gita, combining emotional analysis, personalized guidance and conversation memory.",
+      "An AI-powered conversational mentor inspired by the Bhagavad Gita, combining emotional analysis, conversation memory and personalized guidance.",
 
     technologies: [
-      "React",
+      "React.js",
       "Python",
       "FastAPI",
-      "Gemini",
       "MongoDB",
+      "Gemini API",
+      "LLM Integration",
     ],
 
-    image: "/images/projects/Saarthi.webp",
+    image: "/images/projects/karmatrack/cover.webp",
 
     accent: "#FB923C",
-
     initials: "KT",
 
-    featured: false,
+    featured: true,
+
+    status: "Prototype",
+
+    platform: "AI Web Application",
 
     liveUrl: "",
-    githubUrl: "https://github.com/Subham-CodeX/Saarthi",
+
+    githubUrl: "",
+
+    downloadUrl: "",
   },
 
   {
-    id: "Email-Sanitizer",
-    title: "Email-Sanitizer",
+    id: "phishingtrack",
+    slug: "phishingtrack",
+
+    title: "PhishingTrack",
 
     category: "Cybersecurity",
+    categoryId: "cybersecurity",
+
+    tagline: "Intelligent email threat detection.",
 
     description:
-      "An intelligent email threat detection platform focused on email authentication analysis, suspicious links and forensic risk assessment.",
+      "An email security and forensic intelligence platform designed to analyze suspicious emails, authentication records, links and potential threats.",
 
     technologies: [
+      "React.js",
       "Python",
       "FastAPI",
-      "React",
       "NLP",
+      "DNS Analysis",
+      "SPF",
+      "DKIM",
+      "DMARC",
     ],
 
-    image: "/images/projects/phishingtrack.webp",
+    image: "/images/projects/phishingtrack/cover.webp",
 
-    accent: "#38BDF8",
-
-    initials: "ES",
+    accent: "#F87171",
+    initials: "PT",
 
     featured: false,
 
+    status: "Prototype",
+
+    platform: "Security Web Application",
+
     liveUrl: "",
-    githubUrl: "https://github.com/Subham-CodeX/Email-Sanitizer",
+
+    githubUrl: "",
+
+    downloadUrl: "",
+  },
+
+  {
+    id: "oporajita",
+    slug: "oporajita",
+
+    title: "Oporajita",
+
+    category: "Web Development",
+    categoryId: "web",
+
+    tagline: "A digital space for Bengali music lovers.",
+
+    description:
+      "A Bengali music web experience featuring YouTube-powered music playback, real-time listener presence and administrative song management.",
+
+    technologies: [
+      "React.js",
+      "Node.js",
+      "Socket.IO",
+      "YouTube API",
+      "CSS",
+    ],
+
+    image: "/images/projects/oporajita/cover.webp",
+
+    accent: "#F472B6",
+    initials: "OP",
+
+    featured: false,
+
+    status: "Developed",
+
+    platform: "Web Application",
+
+    liveUrl: "",
+
+    githubUrl: "",
+
+    downloadUrl: "",
   },
 ];
+
+
+export const projectCategories = [
+  {
+    id: "all",
+    label: "All Projects",
+  },
+  {
+    id: "web",
+    label: "Web Development",
+  },
+  {
+    id: "mobile",
+    label: "Mobile Apps",
+  },
+  {
+    id: "ai",
+    label: "AI & ML",
+  },
+  {
+    id: "blockchain",
+    label: "Blockchain",
+  },
+  {
+    id: "cybersecurity",
+    label: "Cybersecurity",
+  },
+];
+
+export const getProjectBySlug = (slug) => {
+  return projects.find(
+    (project) => project.slug === slug
+  );
+};
+
+export const getFeaturedProjects = () => {
+  return projects.filter(
+    (project) => project.featured
+  );
+};

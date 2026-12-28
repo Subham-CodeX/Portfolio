@@ -2,9 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import SectionTitle from "../common/SectionTitle";
 import Button from "../common/Button";
-
 import FeaturedProjectCard from "../cards/FeaturedProjectCard";
-
 import { projects } from "../../data/projects";
 
 export default function FeaturedProjects() {

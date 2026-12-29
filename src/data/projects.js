@@ -38,7 +38,7 @@ export const projects = [
 
     liveUrl: "https://todo-app-xi-five-57.vercel.app",
 
-    githubUrl: "",
+    githubUrl: "https://github.com/Subham-CodeX/TaskFlow.git",
 
     downloadUrl: "https://todo-app-xi-five-57.vercel.app",
   },
@@ -81,7 +81,7 @@ export const projects = [
 
     liveUrl: "https://rebuzzar-frontend.onrender.com",
 
-    githubUrl: "",
+    githubUrl: "https://github.com/Subham-CodeX/RebuZZaR-Front.git",
 
     downloadUrl: "",
   },
@@ -123,7 +123,7 @@ export const projects = [
 
     liveUrl: "",
 
-    githubUrl: "",
+    githubUrl: "https://github.com/Subham-CodeX/XerXes.git",
 
     downloadUrl: "",
   },
@@ -164,16 +164,16 @@ export const projects = [
 
     liveUrl: "",
 
-    githubUrl: "",
+    githubUrl: "https://github.com/Subham-CodeX/Saarthi.git",
 
     downloadUrl: "",
   },
 
   {
-    id: "phishingtrack",
-    slug: "phishingtrack",
+    id: "Email-Sanitizer",
+    slug: "Email-Sanitizer",
 
-    title: "PhishingTrack",
+    title: "Email-Sanitizer",
 
     category: "Cybersecurity",
     categoryId: "cybersecurity",
@@ -207,7 +207,7 @@ export const projects = [
 
     liveUrl: "",
 
-    githubUrl: "",
+    githubUrl: "https://github.com/Subham-CodeX/Email-Sanitizer.git",
 
     downloadUrl: "",
   },
@@ -247,7 +247,7 @@ export const projects = [
 
     liveUrl: "",
 
-    githubUrl: "",
+    githubUrl: "https://github.com/Subham-CodeX/Oporajita.git",
 
     downloadUrl: "",
   },

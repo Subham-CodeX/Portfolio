@@ -7,10 +7,10 @@ import {
   FaCss3Alt,
   FaGitAlt,
   FaGithub,
-  FaRust,
 } from "react-icons/fa";
 
 import {
+  SiC,
   SiJavascript,
   SiTypescript,
   SiTailwindcss,
@@ -20,6 +20,7 @@ import {
   SiMongodb,
   SiSqlite,
   SiMysql,
+  SiPostgresql,
   SiCapacitor,
   SiAndroidstudio,
   SiFirebase,
@@ -75,8 +76,10 @@ export const technologyGroups = [
 
     technologies: [
       { name: "MongoDB", icon: SiMongodb },
-      { name: "SQLite", icon: SiSqlite },
       { name: "MySQL", icon: SiMysql },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "SQLite", icon: SiSqlite },
+
     ],
   },
 
@@ -102,7 +105,7 @@ export const technologyGroups = [
       { name: "TypeScript", icon: SiTypescript },
       { name: "Python", icon: FaPython },
       { name: "Java", icon: FaJava },
-      { name: "Rust", icon: FaRust },
+      { name: "C", icon: SiC },
     ],
   },
 
@@ -153,6 +156,7 @@ export const technologyLevels = {
   "Express.js": "working",
   "MongoDB": "working",
   "SQLite": "working",
+  "PostgreSQL": "Working",
   "Socket.IO": "working",
 
   "Python": "working",
@@ -170,6 +174,7 @@ export const technologyLevels = {
 
   "TypeScript": "learning",
   "Java": "learning",
-  "Rust": "learning",
   "MySQL": "learning",
+  "C": "working",
+  "PostgreSQL": "working",
 };

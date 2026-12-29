@@ -213,4 +213,5 @@ export const professionalSkills = [
   "Technical Research",
   "Adaptability",
   "Project Planning",
+  "Leadership"
 ];

@@ -191,28 +191,35 @@ export const achievements = [
     published: false,
   },
 
+  
   {
     id: "award-001",
 
-    title: "Technical Excellence Award",
+    title: "Yuva Utsav – Science Mela (3rd Position)",
 
     category: "award",
 
-    issuer: "Award Organizer",
+    issuer: "Nehru Yuva Kendra, Barasat & Brainware University NSS Unit",
 
-    date: "",
+    date: "2024-11-30",
 
     description:
-      "Recognition for technical contribution and professional development.",
+      "Secured 3rd position in the Science Mela group competition at Yuva Utsav 2024 for developing Project DCA (Dynamic Cognitive Authentication), an innovative cybersecurity framework designed to enhance user authentication through cognitive and behavioral analysis. The project integrates machine learning and real-time anomaly detection to provide adaptive protection against evolving cyber threats. Its key features include Cognitive Signature Mapping, Behavioral Drift Detection, Predictive Behavior Simulation, and Decoy Tasks for Intruder Detection. The competition was organized by Nehru Yuva Kendra, Barasat, in collaboration with the Brainware University NSS Unit.",
 
     skills: [
-      "Innovation",
-      "Leadership",
+      "Cybersecurity",
+      "Machine Learning",
+      "Behavioral Analysis",
+      "Cognitive Authentication",
+      "Anomaly Detection",
+      "Research & Innovation",
+      "Problem Solving",
+      "Teamwork",
     ],
 
-    image: "",
+    image: "/images/certificates/yuva-utsab.webp",
 
-    certificateUrl: "",
+    certificateUrl: "/images/certificates/yuva-utsab.webp",
 
     credentialId: "",
 
@@ -220,8 +227,50 @@ export const achievements = [
 
     featured: true,
 
-    published: false,
+    published: true,
   },
+
+
+  {
+    id: "academic-002",
+
+    title: "Class Representative – Leadership & Excellence",
+
+    category: "academic",
+
+    issuer: "Brainware University",
+
+    date: "2024-08-01",
+
+    description:
+      "Received a Certificate of Appreciation from Brainware University for successfully serving as the Class Representative of the B.Tech Computer Science & Engineering batch during the Odd Semester of the academic year 2025–2026. With three years of experience as a Class Representative, I have developed strong leadership, communication, team coordination and decision-making abilities. My responsibilities include representing students, coordinating academic activities, leading class sessions, facilitating communication between students and faculty, and promoting a collaborative learning environment.",
+
+    skills: [
+      "Leadership",
+      "Team Management",
+      "Effective Communication",
+      "Student Representation",
+      "Decision Making",
+      "Conflict Resolution",
+      "Academic Coordination",
+      "Responsibility",
+      "Time Management",
+      "Interpersonal Skills",
+    ],
+
+    image: "/images/certificates/cr.webp",
+
+    certificateUrl: "/images/certificates/cr.webp",
+
+    credentialId: "",
+
+    verificationUrl: "",
+
+    featured: true,
+
+    published: true,
+  },
+
 ];
 
 

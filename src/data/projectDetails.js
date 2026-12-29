@@ -92,7 +92,37 @@ export const projectDetails = {
       "Push notification integration",
     ],
 
-    screenshots: [],
+    screenshots: [
+       {
+        src: "/images/projects/taskflow/dashboard.webp",
+        alt: "TaskFlow Dashboard",
+      },
+      {
+        src: "/images/projects/taskflow/profileT.webp",
+        alt: "Profile",
+      },
+      {
+        src: "/images/projects/taskflow/tasks.webp",
+        alt: "Task Management",
+      },
+      {
+        src: "/images/projects/taskflow/notes.webp",
+        alt: "Personal Notes",
+      },
+      {
+        src: "/images/projects/taskflow/templates.webp",
+        alt: "Task Templates",
+      },
+      {
+        src: "/images/projects/taskflow/chat.webp",
+        alt: "Chat",
+      },
+      {
+        src: "/images/projects/taskflow/realtimeMes.webp",
+        alt: "Real-Time Messaging",
+      },
+      
+    ],
   },
 
   rebuzzar: {

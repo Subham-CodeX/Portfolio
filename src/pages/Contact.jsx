@@ -1,46 +1,29 @@
-import { Mail } from "lucide-react";
-
 import SectionTitle from "../components/common/SectionTitle";
-import Button from "../components/common/Button";
+import ContactInformation from "../components/contact/ContactInformation";
+import ContactForm from "../components/contact/ContactForm";
+import ContactAvailability from "../components/contact/ContactAvailability";
 
-import { profile } from "../data/profile";
+import {
+  contactConfig,
+} from "../data/contact";
 
 export default function Contact() {
   return (
-    <section>
+    <div className="contact-page">
+
       <SectionTitle
-        as="h1"
         eyebrow="Let's Connect"
-        title="Contact"
-        subtitle="Have a project, opportunity or idea? I would love to hear from you."
+        title={contactConfig.title}
+        subtitle={contactConfig.subtitle}
       />
 
-      <div className="surface-card flex min-h-64 flex-col items-center justify-center gap-4 p-6 text-center">
 
-        <div className="icon-box">
-          <Mail size={25} />
-        </div>
+      <ContactAvailability />
 
-        <h2 className="text-xl font-semibold">
-          Let's Build Something Together
-        </h2>
+      <ContactInformation />
 
-        <p className="max-w-md text-sm leading-relaxed text-muted">
-          Feel free to connect with me for
-          collaborations, development projects
-          and professional opportunities.
-        </p>
+      <ContactForm />
 
-        {profile.email && (
-          <Button
-            href={`mailto:${profile.email}`}
-            icon={Mail}
-          >
-            Send Email
-          </Button>
-        )}
-
-      </div>
-    </section>
+    </div>
   );
 }

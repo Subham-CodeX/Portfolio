@@ -13,16 +13,16 @@ import AchievementCard from "../components/achievements/AchievementCard";
 import AchievementModal from "../components/achievements/AchievementModal";
 import AchievementTimeline from "../components/achievements/AchievementTimeline";
 
+import ScrollReveal from "../components/common/ScrollReveal";
+
 import {
   achievementCategories,
   getPublishedAchievements,
   getCategoryLabel,
 } from "../data/achievements";
 
-
 const achievements =
   getPublishedAchievements();
-
 
 export default function Achievements() {
   const [activeCategory, setActiveCategory] =
@@ -45,6 +45,7 @@ export default function Achievements() {
 
   const filteredAchievements =
     achievements.filter((achievement) => {
+
       const matchesCategory =
         activeCategory === "all" ||
         achievement.category === activeCategory;
@@ -54,9 +55,11 @@ export default function Achievements() {
         achievement.issuer,
         achievement.description,
         achievement.credentialId,
+
         getCategoryLabel(
           achievement.category
         ),
+
         ...(achievement.skills || []),
       ]
         .join(" ")
@@ -79,31 +82,43 @@ export default function Achievements() {
     setSearch("");
   };
 
+
   return (
     <div className="achievements-page">
 
+      <ScrollReveal>
 
-      <SectionTitle
-        eyebrow="My Learning Journey"
-        title="Achievements & Certifications"
-        subtitle="A collection of professional credentials, academic accomplishments, technical events and milestones that reflect my commitment to continuous learning."
-      />
+        <SectionTitle
+          eyebrow="My Learning Journey"
+          title="Achievements & Certifications"
+          subtitle="A collection of professional credentials, academic accomplishments, technical events and milestones that reflect my commitment to continuous learning."
+        />
 
-
-      <AchievementStats
-        achievements={achievements}
-      />
+      </ScrollReveal>
 
 
-      <AchievementFilter
-        categories={achievementCategories}
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
-        search={search}
-        onSearchChange={setSearch}
-        view={view}
-        onViewChange={setView}
-      />
+      <ScrollReveal>
+
+        <AchievementStats
+          achievements={achievements}
+        />
+
+      </ScrollReveal>
+
+
+      <ScrollReveal>
+
+        <AchievementFilter
+          categories={achievementCategories}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+          search={search}
+          onSearchChange={setSearch}
+          view={view}
+          onViewChange={setView}
+        />
+
+      </ScrollReveal>
 
 
       <div className="achievement-result-header">
@@ -130,34 +145,41 @@ export default function Achievements() {
 
 
       {achievements.length === 0 ? (
-        <div className="achievement-empty-state">
 
-          <div className="achievement-empty-icon">
+        <ScrollReveal>
 
-            <Award
-              size={42}
-              strokeWidth={1.4}
-            />
+          <div className="achievement-empty-state">
+
+            <div className="achievement-empty-icon">
+
+              <Award
+                size={42}
+                strokeWidth={1.4}
+              />
+
+            </div>
+
+            <h2 className="mt-5 text-xl font-semibold text-heading">
+
+              The Journey Continues
+
+            </h2>
+
+            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
+
+              New certifications, technical
+              accomplishments and learning milestones
+              will be added here as my professional
+              journey progresses.
+
+            </p>
 
           </div>
 
-          <h2 className="mt-5 text-xl font-semibold text-heading">
+        </ScrollReveal>
 
-            The Journey Continues
-
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-
-            New certifications, technical
-            accomplishments and learning milestones
-            will be added here as my professional
-            journey progresses.
-
-          </p>
-
-        </div>
       ) : filteredAchievements.length === 0 ? (
+
         <div className="achievement-empty-state">
 
           <div className="achievement-empty-icon">
@@ -192,25 +214,39 @@ export default function Achievements() {
           </button>
 
         </div>
+
       ) : view === "grid" ? (
+
         <div className="achievement-grid">
 
           {filteredAchievements.map(
             (achievement) => (
-              <AchievementCard
-                key={achievement.id}
-                achievement={achievement}
-                onView={setSelectedAchievement}
-              />
+
+              <ScrollReveal key={achievement.id}>
+
+                <AchievementCard
+                  achievement={achievement}
+                  onView={setSelectedAchievement}
+                />
+
+              </ScrollReveal>
+
             )
           )}
 
         </div>
+
       ) : (
-        <AchievementTimeline
-          achievements={filteredAchievements}
-          onView={setSelectedAchievement}
-        />
+
+        <ScrollReveal>
+
+          <AchievementTimeline
+            achievements={filteredAchievements}
+            onView={setSelectedAchievement}
+          />
+
+        </ScrollReveal>
+
       )}
 
 
@@ -222,43 +258,51 @@ export default function Achievements() {
       />
 
 
-      <section className="achievement-learning-section">
+      <ScrollReveal>
 
-        <div className="achievement-learning-icon">
+        <section className="achievement-learning-section">
 
-          <Award
-            size={32}
-            strokeWidth={1.5}
-          />
+          <div className="achievement-learning-icon">
 
-        </div>
+            <Award
+              size={32}
+              strokeWidth={1.5}
+            />
 
-        <div>
+          </div>
 
-          <h2 className="font-heading text-xl font-semibold text-heading">
+          <div>
 
-            Learning Never Stops
+            <h2 className="font-heading text-xl font-semibold text-heading">
 
-          </h2>
+              Learning Never Stops
 
-          <p className="mt-3 text-sm leading-relaxed text-muted">
+            </h2>
 
-            I believe that every project, challenge,
-            certification and technical experience
-            contributes to becoming a better
-            developer. My goal is to continuously
-            explore new technologies, strengthen my
-            fundamentals and build meaningful
-            software solutions.
+            <p className="mt-3 text-sm leading-relaxed text-muted">
 
-          </p>
+              I believe that every project, challenge,
+              certification and technical experience
+              contributes to becoming a better
+              developer. My goal is to continuously
+              explore new technologies, strengthen my
+              fundamentals and build meaningful
+              software solutions.
 
-        </div>
+            </p>
 
-      </section>
+          </div>
+
+        </section>
+
+      </ScrollReveal>
 
 
-      <ContactCTA />
+      <ScrollReveal>
+
+        <ContactCTA />
+
+      </ScrollReveal>
 
     </div>
   );

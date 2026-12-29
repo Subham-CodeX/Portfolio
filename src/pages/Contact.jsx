@@ -2,6 +2,7 @@ import SectionTitle from "../components/common/SectionTitle";
 import ContactInformation from "../components/contact/ContactInformation";
 import ContactForm from "../components/contact/ContactForm";
 import ContactAvailability from "../components/contact/ContactAvailability";
+import ScrollReveal from "../components/common/ScrollReveal";
 
 import {
   contactConfig,
@@ -17,12 +18,17 @@ export default function Contact() {
         subtitle={contactConfig.subtitle}
       />
 
+      <ScrollReveal>
+        <ContactAvailability />
+      </ScrollReveal>
 
-      <ContactAvailability />
+      <ScrollReveal>
+        <ContactInformation />
+      </ScrollReveal>
 
-      <ContactInformation />
-
-      <ContactForm />
+      <ScrollReveal>
+        <ContactForm />
+      </ScrollReveal>
 
     </div>
   );

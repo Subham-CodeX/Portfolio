@@ -14,11 +14,12 @@ import SkillFilter from "../components/skills/SkillFilter";
 import SkillCategoryCard from "../components/skills/SkillCategoryCard";
 import SkillLearning from "../components/skills/SkillLearning";
 
+import ScrollReveal from "../components/common/ScrollReveal";
+
 import {
   technologyGroups,
   skillLevels,
 } from "../data/technologies";
-
 
 const categories = [
   {
@@ -41,7 +42,6 @@ const totalTechnologies = new Set(
   )
 ).size;
 
-
 const skillOverview = [
   {
     id: "technologies",
@@ -60,6 +60,7 @@ const skillOverview = [
   {
     id: "tools",
     icon: Wrench,
+
     value:
       technologyGroups.find(
         (group) => group.id === "tools"
@@ -69,15 +70,16 @@ const skillOverview = [
   },
 ];
 
-
 export default function Skills() {
   const [activeCategory, setActiveCategory] =
     useState("all");
 
-  const [search, setSearch] = useState("");
+  const [search, setSearch] =
+    useState("");
 
   const normalizedSearch =
     search.trim().toLowerCase();
+
 
   const filteredGroups = technologyGroups
     .filter(
@@ -102,6 +104,7 @@ export default function Skills() {
       (group) => group.technologies.length > 0
     );
 
+
   const visibleTechnologyCount = new Set(
     filteredGroups.flatMap((group) =>
       group.technologies.map(
@@ -110,81 +113,102 @@ export default function Skills() {
     )
   ).size;
 
+
   const resetFilters = () => {
     setSearch("");
     setActiveCategory("all");
   };
 
+
   return (
     <div className="skills-page">
 
-      <SectionTitle
-        eyebrow="My Technical Toolkit"
-        title="Technical Skills"
-        subtitle="Technologies I work with, tools I build with and areas I continue to explore."
-      />
+      <ScrollReveal>
+
+        <SectionTitle
+          eyebrow="My Technical Toolkit"
+          title="Technical Skills"
+          subtitle="Technologies I work with, tools I build with and areas I continue to explore."
+        />
+
+      </ScrollReveal>
 
 
-      <div className="skill-overview-grid">
+      <ScrollReveal>
 
-        {skillOverview.map((item) => {
-          const Icon = item.icon;
+        <div className="skill-overview-grid">
 
-          return (
-            <article
-              key={item.id}
-              className="skill-overview-card"
-            >
+          {skillOverview.map((item) => {
+            const Icon = item.icon;
 
-              <Icon
-                size={25}
-                strokeWidth={1.6}
-                className="text-primary"
-              />
+            return (
+              <article
+                key={item.id}
+                className="skill-overview-card"
+              >
 
-              <span className="mt-3 font-heading text-3xl font-bold text-heading">
-                {item.value}
-              </span>
+                <Icon
+                  size={25}
+                  strokeWidth={1.6}
+                  className="text-primary"
+                />
 
-              <span className="mt-1 text-xs text-muted sm:text-sm">
-                {item.label}
-              </span>
+                <span className="mt-3 font-heading text-3xl font-bold text-heading">
+                  {item.value}
+                </span>
 
-            </article>
-          );
-        })}
+                <span className="mt-1 text-xs text-muted sm:text-sm">
+                  {item.label}
+                </span>
 
-      </div>
+              </article>
+            );
+          })}
 
+        </div>
 
-      <div className="skill-legend">
-
-        {Object.entries(skillLevels).map(
-          ([key, level]) => (
-            <div
-              key={key}
-              title={level.description}
-              className={`skill-level skill-level-${key}`}
-            >
-
-              <span className="skill-level-dot" />
-
-              {level.label}
-
-            </div>
-          )
-        )}
-
-      </div>
+      </ScrollReveal>
 
 
-      <SkillFilter
-        categories={categories}
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
-        search={search}
-        onSearchChange={setSearch}
-      />
+      <ScrollReveal>
+
+        <div className="skill-legend">
+
+          {Object.entries(skillLevels).map(
+            ([key, level]) => (
+              <div
+                key={key}
+                title={level.description}
+                className={`skill-level skill-level-${key}`}
+              >
+
+                <span className="skill-level-dot" />
+
+                {level.label}
+
+              </div>
+            )
+          )}
+
+        </div>
+
+      </ScrollReveal>
+
+
+
+      <ScrollReveal>
+
+        <SkillFilter
+          categories={categories}
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+          search={search}
+          onSearchChange={setSearch}
+        />
+
+      </ScrollReveal>
+
+
 
       <p
         className="mb-4 mt-5 text-xs text-muted"
@@ -195,18 +219,27 @@ export default function Skills() {
       </p>
 
 
+
       {filteredGroups.length > 0 ? (
+
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
 
           {filteredGroups.map((group) => (
-            <SkillCategoryCard
-              key={group.id}
-              group={group}
-            />
+
+            <ScrollReveal key={group.id}>
+
+              <SkillCategoryCard
+                group={group}
+              />
+
+            </ScrollReveal>
+
           ))}
 
         </div>
+
       ) : (
+
         <div className="skill-empty-state">
 
           <Search
@@ -232,46 +265,58 @@ export default function Skills() {
           </button>
 
         </div>
+
       )}
 
 
-      <SkillLearning />
+
+      <ScrollReveal>
+
+        <SkillLearning />
+
+      </ScrollReveal>
 
 
-      <section className="contact-cta section-spacing">
 
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-primary">
-          From Knowledge To Creation
-        </p>
+      <ScrollReveal>
 
-        <h2 className="font-heading text-2xl font-bold text-heading sm:text-3xl">
-          Skills in{" "}
+        <section className="contact-cta section-spacing">
 
-          <span className="gold-gradient-text">
-            Action.
-          </span>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-primary">
+            From Knowledge To Creation
+          </p>
 
-        </h2>
+          <h2 className="font-heading text-2xl font-bold text-heading sm:text-3xl">
 
-        <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted">
-          Explore how I apply these technologies to
-          build practical applications and solve
-          real-world problems.
-        </p>
+            Skills in{" "}
 
-        <div className="mt-6 flex justify-center">
+            <span className="gold-gradient-text">
+              Action.
+            </span>
 
-          <Button
-            to="/projects"
-            icon={ArrowUpRight}
-            iconPosition="right"
-          >
-            Explore My Projects
-          </Button>
+          </h2>
 
-        </div>
+          <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-muted">
+            Explore how I apply these technologies to
+            build practical applications and solve
+            real-world problems.
+          </p>
 
-      </section>
+          <div className="mt-6 flex justify-center">
+
+            <Button
+              to="/projects"
+              icon={ArrowUpRight}
+              iconPosition="right"
+            >
+              Explore My Projects
+            </Button>
+
+          </div>
+
+        </section>
+
+      </ScrollReveal>
 
     </div>
   );

@@ -17,7 +17,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 
-// import Button from "../common/Button";
+import useMediaQuery from "../../hooks/useMediaQuery";
 import SocialLinks from "../common/SocialLinks";
 import { profile } from "../../data/profile";
 import { resumeInfo } from "../../data/resume";
@@ -58,6 +58,7 @@ function ProfileInfoItem({
         )}
 
       </div>
+
     </div>
   );
 }
@@ -106,42 +107,59 @@ function ProfileDetails() {
 
       <div className="my-6 border-t border-border" />
 
-          {resumeInfo.pdfAvailable ? (
-            <a
-              href={resumeInfo.pdfUrl}
-              download="Subham-Resume.pdf"
-              className="resume-download-button w-full"
-            >
-              <Download size={18} />
-              Download Resume
-            </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              className="resume-download-button w-full"
-            >
-              <Download size={18} />
-              Download Resume
-            </button>
-    )}
+
+      {resumeInfo.pdfAvailable ? (
+        <a
+          href={resumeInfo.pdfUrl}
+          download="Subham-Resume.pdf"
+          className="resume-download-button w-full"
+        >
+          <Download size={18} />
+
+          Download Resume
+        </a>
+      ) : (
+        <button
+          type="button"
+          disabled
+          className="resume-download-button w-full"
+          title="Resume is currently unavailable"
+        >
+          <Download size={18} />
+
+          Download Resume
+        </button>
+      )}
+
+      {/* Social Links */}
 
       <SocialLinks
         links={profile.socialLinks}
         className="mt-5 justify-center"
       />
+
     </>
   );
 }
 
 
 export default function Sidebar() {
-  const [expanded, setExpanded] = useState(false);
 
   const [imageError, setImageError] =
     useState(false);
 
+  const [isExpanded, setIsExpanded] =
+    useState(false);
+
   const reduceMotion = useReducedMotion();
+
+  const isMobile = useMediaQuery(
+    "(max-width: 767px)"
+  );
+
+  const shouldAnimate =
+    isMobile && !reduceMotion;
+
 
   return (
     <aside
@@ -149,10 +167,9 @@ export default function Sidebar() {
       aria-label="Developer profile"
     >
 
-      {/* Profile header */}
+
       <div className="flex items-center gap-4 sm:gap-6 min-[1101px]:flex-col min-[1101px]:text-center">
 
-        {/* Profile photograph */}
         <div className="profile-image-frame shrink-0">
 
           {!imageError && profile.image ? (
@@ -175,12 +192,19 @@ export default function Sidebar() {
 
         </div>
 
+
         <div className="min-w-0 flex-1">
 
           <h1 className="font-heading text-2xl font-bold tracking-tight text-heading sm:text-3xl">
+
             {profile.name}
-            <span className="text-primary">.</span>
+
+            <span className="text-primary">
+              .
+            </span>
+
           </h1>
+
 
           <div className="mt-3 inline-flex rounded-lg border border-primary/15 bg-primary/5 px-3 py-1.5">
 
@@ -190,10 +214,14 @@ export default function Sidebar() {
 
           </div>
 
+
           {profile.availableForWork && (
             <div className="mt-4 flex items-center gap-2 min-[1101px]:justify-center">
 
-              <span className="relative flex h-2 w-2">
+              <span
+                className="relative flex h-2 w-2"
+                aria-hidden="true"
+              >
 
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60 motion-reduce:animate-none" />
 
@@ -210,69 +238,100 @@ export default function Sidebar() {
 
         </div>
 
+
         <button
           type="button"
-          aria-expanded={expanded}
-          aria-controls="mobile-profile-details"
-          aria-label={
-            expanded
-              ? "Hide profile details"
-              : "Show profile details"
+          className="mobile-profile-toggle md:hidden"
+
+          onClick={() =>
+            setIsExpanded((previous) => !previous)
           }
-          onClick={() => setExpanded((prev) => !prev)}
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-primary transition-colors hover:border-primary/40 md:hidden"
+
+          aria-expanded={isExpanded}
+
+          aria-controls="mobile-profile-details"
+
+          aria-label={
+            isExpanded
+              ? "Hide profile information"
+              : "Show profile information"
+          }
         >
+
+          <span>
+            {isExpanded
+              ? "Hide Details"
+              : "Show Details"}
+          </span>
 
           <Motion.span
             animate={{
-              rotate: expanded ? 180 : 0,
+              rotate: isExpanded ? 180 : 0,
             }}
+
             transition={{
-              duration: reduceMotion ? 0 : 0.25,
+              duration: shouldAnimate ? 0.2 : 0,
             }}
+
+            aria-hidden="true"
           >
-            <ChevronDown size={19} />
+            <ChevronDown size={18} />
           </Motion.span>
 
         </button>
 
       </div>
 
+
       <div className="hidden md:block">
+
         <ProfileDetails />
+
       </div>
+
 
       <div
         id="mobile-profile-details"
         className="md:hidden"
       >
+
         <AnimatePresence initial={false}>
 
-          {expanded && (
+          {isExpanded && (
             <Motion.div
-              key="profile-details"
-              initial={{
-                height: 0,
-                opacity: 0,
-              }}
+              className="mobile-profile-details overflow-hidden"
+
+              initial={
+                shouldAnimate
+                  ? {
+                      height: 0,
+                      opacity: 0,
+                    }
+                  : false
+              }
+
               animate={{
                 height: "auto",
                 opacity: 1,
               }}
+
               exit={{
                 height: 0,
                 opacity: 0,
               }}
+
               transition={{
-                duration: reduceMotion ? 0 : 0.3,
+                duration: shouldAnimate ? 0.25 : 0,
               }}
-              className="overflow-hidden"
             >
+
               <ProfileDetails />
+
             </Motion.div>
           )}
 
         </AnimatePresence>
+
       </div>
 
     </aside>

@@ -26,22 +26,29 @@ export default function Navbar() {
               key={item.id}
               to={item.path}
               end={item.path === "/"}
-              className={({ isActive }) => `
-                nav-link
-                ${
+
+              className={({ isActive }) =>
+                `nav-link relative ${
                   isActive
                     ? "text-primary"
                     : "text-muted hover:text-heading"
-                }
-              `}
+                }`
+              }
             >
 
               {({ isActive }) => (
                 <>
+
                   {isActive && (
                     <Motion.span
-                      layoutId="desktop-active-nav"
-                      className="absolute inset-0 rounded-[10px] border border-primary/15 bg-primary/10"
+                      layoutId={
+                        reduceMotion
+                          ? undefined
+                          : "desktop-active-nav"
+                      }
+
+                      className="pointer-events-none absolute inset-0 rounded-[10px] border border-primary/15 bg-primary/10"
+
                       transition={
                         reduceMotion
                           ? { duration: 0 }
@@ -51,8 +58,11 @@ export default function Navbar() {
                               damping: 30,
                             }
                       }
+
+                      aria-hidden="true"
                     />
                   )}
+
 
                   <Icon
                     size={15}
@@ -60,6 +70,7 @@ export default function Navbar() {
                     className="relative z-10"
                     aria-hidden="true"
                   />
+
 
                   <span className="relative z-10">
                     {item.label}

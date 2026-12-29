@@ -9,6 +9,8 @@ import ResumeTimeline from "../components/resume/ResumeTimeline";
 import ResumeSkills from "../components/resume/ResumeSkills";
 import ContactCTA from "../components/about/ContactCTA";
 
+import ScrollReveal from "../components/common/ScrollReveal";
+
 import {
   education,
   developmentExperience,
@@ -18,27 +20,42 @@ export default function Resume() {
   return (
     <div className="resume-page">
 
-      <ResumeHeader />
-
-      <CareerObjective />
-
-      <ResumeTimeline
-        title="Education"
-        icon={GraduationCap}
-        items={education}
-      />
+      <ScrollReveal>
+        <ResumeHeader />
+      </ScrollReveal>
 
 
-      <ResumeTimeline
-        title="Development Experience"
-        icon={Briefcase}
-        items={developmentExperience}
-      />
+      <ScrollReveal>
+        <CareerObjective />
+      </ScrollReveal>
 
 
-      <ResumeSkills />
+      <ScrollReveal>
+        <ResumeTimeline
+          title="Education"
+          icon={GraduationCap}
+          items={education}
+        />
+      </ScrollReveal>
 
-      <ContactCTA />
+
+      <ScrollReveal>
+        <ResumeTimeline
+          title="Development Experience"
+          icon={Briefcase}
+          items={developmentExperience}
+        />
+      </ScrollReveal>
+
+
+      <ScrollReveal>
+        <ResumeSkills />
+      </ScrollReveal>
+
+
+      <ScrollReveal>
+        <ContactCTA />
+      </ScrollReveal>
 
     </div>
   );

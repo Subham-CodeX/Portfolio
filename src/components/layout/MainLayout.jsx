@@ -14,6 +14,9 @@ import PageTransition from "../common/PageTransition";
 
 import { profile } from "../../data/profile";
 
+import ScrollProgress from "../common/ScrollProgress";
+import BackToTop from "../common/BackToTop";
+
 export default function MainLayout() {
   const location = useLocation();
 
@@ -22,6 +25,7 @@ export default function MainLayout() {
   return (
     <>
       <BackgroundEffects />
+      <ScrollProgress />
 
       <div className="portfolio-shell relative z-10">
 
@@ -71,6 +75,8 @@ export default function MainLayout() {
       </div>
 
       <MobileNavbar />
+      <BackToTop />
+
     </>
   );
 }

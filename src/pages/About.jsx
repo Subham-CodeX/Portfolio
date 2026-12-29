@@ -6,6 +6,7 @@ import FeaturedProjects from "../components/about/FeaturedProjects";
 import TechnologyStack from "../components/about/TechnologyStack";
 import CurrentlyExploring from "../components/about/CurrentlyExploring";
 import ContactCTA from "../components/about/ContactCTA";
+import ScrollReveal from "../components/common/ScrollReveal";
 
 export default function About() {
   return (
@@ -13,19 +14,33 @@ export default function About() {
 
       <HeroSection />
 
-      <AboutIntro />
+      <ScrollReveal>
+        <AboutIntro />
+      </ScrollReveal>
 
-      <DeveloperHighlights />
+      <ScrollReveal>
+        <DeveloperHighlights />
+      </ScrollReveal>
 
-      <ExpertiseSection />
+      <ScrollReveal>
+        <ExpertiseSection />
+      </ScrollReveal>
 
-      <FeaturedProjects />
+      <ScrollReveal>
+        <FeaturedProjects />
+      </ScrollReveal>
 
-      <TechnologyStack />
+      <ScrollReveal>
+        <TechnologyStack />
+      </ScrollReveal>
 
-      <CurrentlyExploring />
+      <ScrollReveal>
+        <CurrentlyExploring />
+      </ScrollReveal>
 
-      <ContactCTA />
+      <ScrollReveal>
+        <ContactCTA />
+      </ScrollReveal>
 
     </div>
   );

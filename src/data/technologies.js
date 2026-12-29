@@ -176,5 +176,4 @@ export const technologyLevels = {
   "Java": "learning",
   "MySQL": "learning",
   "C": "working",
-  "PostgreSQL": "working",
 };

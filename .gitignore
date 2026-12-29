@@ -8,6 +8,7 @@ node_modules/
 .env.*
 !.env.example
 dist/
+dist-ssr/
 dist-android/
 build/
 coverage/
@@ -16,3 +17,6 @@ coverage/
 .DS_Store
 firebase-adminsdk*.json
 *service-account*.json
+.vercel/
+.idea/
+Thumbs.db
